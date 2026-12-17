@@ -19,6 +19,23 @@ form.addEventListener("submit", (event) => {
     form.reset();
 });
 
+expenseList.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+
+    const id = Number(button.dataset.id);
+
+    if (button.classList.contains("delete-expense")) {
+        expenses = expenses.filter((expense) => expense.id !== id);
+    }
+    else if (button.classList.contains("toggle-paid")) {
+        const expense = expenses.find((expense) => expense.id === id);
+        expense.paid = !expense.paid
+    }
+
+    renderExpenses();
+});
+
 function renderExpenses() {
     expenseList.innerHTML = expenses
         .map(
@@ -28,6 +45,12 @@ function renderExpenses() {
                     <p>${expense.category}</p>
                     <p>$${expense.amount.toFixed(2)}</p>
                     <p>${expense.paid ? "Paid" : "Planned"}</p>
+                    <button class="toggle-paid" data-id="${expense.id}">
+                        ${expense.paid ? "Mark as Planned" : "Mark as Paid"}
+                    </button>
+                    <button class="delete-expense" data-id="${expense.id}">
+                        Delete
+                    </button>
                 </li>
             `
         )
